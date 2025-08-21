@@ -55,7 +55,12 @@
             console.log('Пароль:', password);   
 
             showMessage('Форма успешно отправлена!', 'green');
-            alert("Вы приняты!");
+            setTimeout(() => {
+             showMessage('Подождите идет анализ вашей анкеты!', 'green');   
+            }, 1000);
+           setTimeout(() => {
+            showMessage('Вы приняты!', 'green');
+           }, 2500)
             form.reset(); 
             })
         });

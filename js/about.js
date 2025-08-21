@@ -1,41 +1,65 @@
-const themeToggle = document.getElementById('themeToggle');
- const savedMovieJSON = localStorage.getItem('card');
+document.addEventListener('DOMContentLoaded', () => {
+  const themeToggle = document.getElementById('themeToggle');
 
-    if (savedMovieJSON) {
-      const movie = localStorage.getItem('cardTitle');
-      const imgCard = localStorage.getItem('cardImg');
+  // Получаем сохранённую тему или ставим 'white' по умолчанию
+  const savedTheme = localStorage.getItem('theme') || 'white';
 
-      const container = document.getElementById('movie-details');
+  // Устанавливаем класс body согласно теме
+  document.body.className = savedTheme;
 
-      container.innerHTML = `
-      
-        <img src="${imgCard}" alt="${movie.title}" />
-         <h1>${movie}</h1>
-        <h2>Оценка фильма 10/10</h2>
-      `;
-    } else {
-    
-      document.getElementById('movie-details').textContent = 'Данные о фильме не найдены.';
-    }
-
-    document.body.className = localStorage.getItem('theme') || 'light';
-
-
-    themeToggle?.addEventListener('click', () => {
+  // Клик по кнопке переключения темы
+  themeToggle?.addEventListener('click', () => {
     const current = document.body.className;
-    const newTheme = current === 'light' ? 'aqua' : 'light';
+    const newTheme = current === 'white' ? 'aqua' : 'white';
+
     document.body.className = newTheme;
     localStorage.setItem('theme', newTheme);
     console.log(`Тема переключена на: ${newTheme}`);
-});
- const buttons = document.querySelectorAll('.date-btn');
+  });
+
+  // ... остальной код ...
+
+
+
+  // --- Далее остальной код, например, показ данных о фильме и переключение расписания ---
+
+  // Показ данных о фильме
+  const savedMovieJSON = localStorage.getItem('card');
+  const container = document.getElementById('movie-details');
+
+  if (savedMovieJSON && container) {
+    const movie = localStorage.getItem('cardTitle') || 'Без названия';
+    const imgCard = localStorage.getItem('cardImg') || '';
+
+    container.innerHTML = `
+      <img src="${imgCard}" alt="${movie}" />
+      <h1>${movie}</h1>
+      <h2>Оценка фильма 10/10</h2>
+    `;
+  } else if (container) {
+    container.textContent = 'Данные о фильме не найдены.';
+  }
+
+  // Переключение расписания
+  const buttons = document.querySelectorAll('.date-btn');
+  const blocks = document.querySelectorAll('.cinema-block');
 
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
       buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-     
-      console.log("Вы выбрали:", btn.textContent);
+      const label = btn.textContent.trim();
+      const blockId = label === 'Сегодня' ? 'today'
+                      : label === 'Завтра' ? 'tomorrow'
+                      : label.replace('.', '_');
+
+      blocks.forEach(block => {
+        block.style.display = block.id === blockId ? 'flex' : 'none';
+      });
+
+      console.log("Показано расписание для:", label);
     });
   });
+
+});
