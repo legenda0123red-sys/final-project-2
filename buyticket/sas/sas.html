@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/buyticket/sas/sas.css">
+</head>
+<body>
+    <h1>Проверка билета</h1>
+
+  <form id="ticketForm">
+    <label for="movie">Название фильма:</label>
+    <input type="text" id="movie" name="movie" placeholder="Введите название фильма" required>
+
+    <label for="quantity">Количество билетов:</label>
+    <input type="number" id="quantity" name="quantity" min="1" max="10" placeholder="Введите количество билетов" required>
+
+    <label for="name">Ваше имя:</label>
+    <input type="text" id="name" name="name" placeholder="Введите ваше имя" required>
+
+    <label for="email">Электронная почта:</label>
+    <input type="email" id="email" name="email" placeholder="Введите email" required>
+
+    <button type="submit">Отправить запрос</button>
+
+    <div id="message" style="margin-top: 10px; font-weight: bold;"></div>
+  </form>
+  <script src="/buyticket/sas/sas.js"></script>
+</body>
+</html>
